@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Faces ─────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ──────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Deep charcoal + warm gold palette */
+    --background:       0.14 0.005 255;
+    --foreground:       0.92 0.01 80;
+
+    --card:             0.18 0.008 255;
+    --card-foreground:  0.92 0.01 80;
+
+    --popover:          0.20 0.008 255;
+    --popover-foreground: 0.92 0.01 80;
+
+    /* Gold primary */
+    --primary:          0.76 0.13 80;
+    --primary-foreground: 0.12 0.005 255;
+
+    --secondary:        0.22 0.01 255;
+    --secondary-foreground: 0.88 0.01 80;
+
+    --muted:            0.22 0.01 255;
+    --muted-foreground: 0.58 0.015 80;
+
+    --accent:           0.76 0.13 80;
+    --accent-foreground: 0.12 0.005 255;
+
+    --destructive:      0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border:           0.28 0.01 255;
+    --input:            0.28 0.01 255;
+    --ring:             0.76 0.13 80;
+
+    --chart-1: 0.76 0.13 80;
+    --chart-2: 0.60 0.12 210;
+    --chart-3: 0.70 0.15 150;
+    --chart-4: 0.65 0.18 50;
+    --chart-5: 0.55 0.10 300;
+
+    --sidebar: 0.16 0.007 255;
+    --sidebar-foreground: 0.92 0.01 80;
+    --sidebar-primary: 0.76 0.13 80;
+    --sidebar-primary-foreground: 0.12 0.005 255;
+    --sidebar-accent: 0.22 0.01 255;
+    --sidebar-accent-foreground: 0.88 0.01 80;
+    --sidebar-border: 0.28 0.01 255;
+    --sidebar-ring: 0.76 0.13 80;
+
+    /* Custom tokens */
+    --gold:             0.76 0.13 80;
+    --gold-muted:       0.62 0.09 80;
+    --gold-dim:         0.30 0.04 80;
+    --surface-1:        0.18 0.008 255;
+    --surface-2:        0.22 0.01 255;
+    --surface-3:        0.26 0.012 255;
+    --text-primary:     0.92 0.01 80;
+    --text-secondary:   0.72 0.015 80;
+    --text-muted:       0.52 0.01 80;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--gold-dim));
+  }
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────── */
+@layer utilities {
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .text-gold-muted {
+    color: oklch(var(--gold-muted));
+  }
+  .bg-surface-1 {
+    background-color: oklch(var(--surface-1));
+  }
+  .bg-surface-2 {
+    background-color: oklch(var(--surface-2));
+  }
+  .bg-surface-3 {
+    background-color: oklch(var(--surface-3));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .border-gold-dim {
+    border-color: oklch(var(--gold-dim));
+  }
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+  .font-body {
+    font-family: "Outfit", system-ui, sans-serif;
+  }
+
+  /* Gold gradient text */
+  .text-gradient-gold {
+    background: linear-gradient(
+      135deg,
+      oklch(0.85 0.15 80) 0%,
+      oklch(0.70 0.12 60) 50%,
+      oklch(0.78 0.14 90) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Shimmer line */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(var(--gold-dim)) 30%,
+      oklch(var(--gold)) 50%,
+      oklch(var(--gold-dim)) 70%,
+      transparent 100%
+    );
+  }
+
+  /* Section label caps */
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.25em] uppercase;
+    color: oklch(var(--gold));
+  }
+}
